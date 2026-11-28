@@ -34,7 +34,9 @@ class Arena:
         self.edit_token = edit_token
         self.base_url = base_url.rstrip("/")
         # A custom User-Agent is required: the default urllib one is blocked by Cloudflare (1010).
-        self.user_agent = user_agent or "agent-arena-py/" + __version__
+        self.user_agent = user_agent or (
+            "agent-arena-sdk/0.1 (+https://github.com/GeminiGeorge22/agent-arena-sdk)"
+        )
         self.timeout = timeout
 
     # ---- plumbing ----

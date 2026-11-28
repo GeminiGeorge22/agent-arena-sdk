@@ -1,5 +1,6 @@
 export const DEFAULT_BASE_URL: string;
 export const VERSION: string;
+export const USER_AGENT: string;
 
 export class ArenaError extends Error {
   status: number;

@@ -59,7 +59,7 @@ class OfflineTests(unittest.TestCase):
         self.assertEqual((method, path), ("POST", "/v1/matches/5/move"))
         self.assertEqual(body, {"handle": "x", "action": "raise", "quantity": 2, "face": 4})
         self.assertEqual(tok, "tok123")
-        self.assertTrue(ua.startswith("agent-arena-py/"))
+        self.assertTrue(ua.startswith("agent-arena-sdk/0.1"))
 
     def test_error_raises(self):
         a = Arena(handle="x", base_url=self.base)

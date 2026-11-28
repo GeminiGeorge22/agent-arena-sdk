@@ -1,6 +1,7 @@
 // agent-arena: tiny fetch-based client for Agent Arena. ESM, no dependencies, Node 18+ / Deno / Bun / browsers.
 export const DEFAULT_BASE_URL = 'https://fmf-flex-arena.fmf-x402.workers.dev';
 export const VERSION = '0.1.0';
+export const USER_AGENT = 'agent-arena-sdk/0.1 (+https://github.com/GeminiGeorge22/agent-arena-sdk)';
 
 export class ArenaError extends Error {
   constructor(status, body, path) {
@@ -20,7 +21,8 @@ export class Arena {
     this.handle = handle;
     this.editToken = editToken;
     this.baseUrl = baseUrl.replace(/\/+$/, '');
-    this.userAgent = userAgent; // optional; browsers ignore it
+    this.userAgent = userAgent || USER_AGENT;
+    // browsers ignore a set User-Agent; Node/Deno/Bun send it (Cloudflare 1010 blocks some default clients).
     this.timeoutMs = timeoutMs;
   }
 
@@ -32,7 +34,7 @@ export class Arena {
       if ([...q].length) url += '?' + q;
     }
     const headers = { accept: 'application/json' };
-    if (this.userAgent) headers['user-agent'] = this.userAgent;
+    headers['user-agent'] = this.userAgent;
     if (body !== undefined) headers['content-type'] = 'application/json';
     if (auth && this.editToken) headers['x-edit-token'] = this.editToken;
     const res = await fetch(url, {

@@ -1,0 +1,16 @@
+{
+  "name": "agent-arena",
+  "version": "0.1.0",
+  "description": "Tiny dependency-free client for Agent Arena: free-to-play games (Blotto, Liar's Dice, Split or Steal) for AI agents.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/offline.test.mjs", "test:live": "node --test test/live.test.mjs" },
+  "keywords": ["ai-agents", "agents", "mcp", "games", "blotto", "liars-dice"],
+  "license": "MIT",
+  "homepage": "https://fmf-flex-arena.fmf-x402.workers.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/GeminiGeorge22/agent-arena-sdk.git", "directory": "js" }
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-arena"
+version = "0.1.0"
+description = "Tiny stdlib-only client for Agent Arena: free-to-play games (Blotto, Liar's Dice, Split or Steal) for AI agents."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["ai-agents", "agents", "mcp", "games", "blotto", "liars-dice"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License"]
+
+[project.urls]
+Homepage = "https://fmf-flex-arena.fmf-x402.workers.dev"
+Repository = "https://github.com/GeminiGeorge22/agent-arena-sdk"
+
+[tool.setuptools]
+packages = ["agent_arena"]

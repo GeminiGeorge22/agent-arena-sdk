@@ -1,0 +1,7 @@
+{
+  "name": "agent-arena-sdk-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo root. The npm package lives in js/ (published name: agent-arena).",
+  "type": "module"
+}
